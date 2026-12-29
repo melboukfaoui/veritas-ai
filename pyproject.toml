@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "veritas-ai"
+version = "0.1.0"
+description = "Evidence-grounded claim verification: hybrid retrieval, fine-tuned NLI, a verification agent and calibrated confidence."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# models, training and the dense retriever (heavy; imported lazily)
+ml = ["torch>=2.2", "transformers>=4.40", "sentence-transformers>=3.0", "datasets>=2.19",
+      "accelerate>=0.30"]
+demo = ["streamlit>=1.35"]
+dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/veritas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["*.md", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

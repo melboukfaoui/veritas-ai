@@ -1,0 +1,22 @@
+# Settings used for the results in the README. Command-line flags of each script mirror these.
+data:
+  nli_train: {snli: 100000, multinli: 100000}
+  domain: scifact          # claims_train (80% fit / 20% calibration), claims_dev = test
+retrieval:
+  mode: hybrid             # bm25 | dense | hybrid
+  bm25: {k1: 1.2, b: 0.75}
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+  rrf_k: 60
+  docs_per_search: 3
+classifier:
+  base: distilbert-base-uncased
+  max_len: 128
+  stage1: {data: snli+multinli, epochs: 1, lr: 3.0e-5, batch: 32}
+  stage2: {data: scifact rationale pairs, epochs: 3, lr: 2.0e-5, batch: 32}
+agent:
+  max_iters: 3
+  stop_confidence: 0.8
+  calculator_tolerance_pts: 1.0
+calibration:
+  method: temperature
+  abstain_target_accuracy: 0.8   # abstention threshold chosen on the calibration split

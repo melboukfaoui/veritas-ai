@@ -1,0 +1,28 @@
+{
+  "args": {
+    "stage": 2,
+    "tfidf": false,
+    "init": "models/nli-stage1",
+    "out": "models/nli-stage2",
+    "n_snli": 100000,
+    "n_mnli": 100000,
+    "epochs": 3,
+    "lr": 2e-05
+  },
+  "n_pairs": 2317,
+  "train": {
+    "steps": 219,
+    "train_seconds": 181.1,
+    "device": "mps",
+    "final_loss": 0.497467771358788
+  },
+  "n_train_pairs": 2317,
+  "snli_test": {
+    "accuracy": 0.8002,
+    "macro_f1": 0.7975227053620482
+  },
+  "mnli_matched": {
+    "accuracy": 0.733,
+    "macro_f1": 0.7274998967541045
+  }
+}

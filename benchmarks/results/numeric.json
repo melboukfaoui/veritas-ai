@@ -1,0 +1,61 @@
+{
+  "n": 300,
+  "results": {
+    "nli_only": {
+      "accuracy": 0.24333333333333335,
+      "macro_f1": 0.29156825696740674,
+      "by_kind": {
+        "true": 0.08,
+        "wrong_size": 0.32,
+        "wrong_direction": 0.33
+      }
+    },
+    "nli+calculator": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "by_kind": {
+        "true": 1.0,
+        "wrong_size": 1.0,
+        "wrong_direction": 1.0
+      }
+    }
+  },
+  "examples": [
+    {
+      "claim": "Between 2023 and 2024, Wayne Foods's revenue grew by 9.9%.",
+      "docs": {
+        "A": "In 2023, Wayne Foods reported revenue of $5.14 billion.",
+        "B": "By 2024, revenue at Wayne Foods was $5650 million.",
+        "C": "Soylent Energy reported revenue of $111 million in 2023 and $144 million in 2024.",
+        "D": "In 2024, Wayne Foods's active users was 1680 million."
+      },
+      "gold": "SUPPORTED",
+      "pred": "SUPPORTED",
+      "calculation": "(5,650,000,000 - 5,140,000,000) / 5,140,000,000 = +9.9% from 2023 to 2024; claim says +9.9%"
+    },
+    {
+      "claim": "Vandelay Imports's active users jumped by 24 percent from 2016 to 2017.",
+      "docs": {
+        "A": "In 2016, Vandelay Imports reported active users of 4.38 billion.",
+        "B": "Vandelay Imports's active users reached 4.91 billion in 2017, according to its annual report.",
+        "C": "Globex reported active users of 320 million in 2016 and 416 million in 2017.",
+        "D": "In 2017, Vandelay Imports's revenue was $2440 million."
+      },
+      "gold": "CONTRADICTED",
+      "pred": "CONTRADICTED",
+      "calculation": "(4,910,000,000 - 4,380,000,000) / 4,380,000,000 = +12.1% from 2016 to 2017; claim says +24.0%"
+    },
+    {
+      "claim": "Acme Corp's active users fell by 15% from 2020 to 2021.",
+      "docs": {
+        "A": "Acme Corp closed 2020 with active users of 400 million.",
+        "B": "Acme Corp's active users reached 460 million in 2021, according to its annual report.",
+        "C": "Hooli reported active users of 318 million in 2020 and 413 million in 2021.",
+        "D": "In 2021, Acme Corp's net income was $810 million."
+      },
+      "gold": "CONTRADICTED",
+      "pred": "CONTRADICTED",
+      "calculation": "(460,000,000 - 400,000,000) / 400,000,000 = +15.0% from 2020 to 2021; claim says -15.0%"
+    }
+  ]
+}

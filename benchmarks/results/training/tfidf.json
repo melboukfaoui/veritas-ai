@@ -1,0 +1,21 @@
+{
+  "args": {
+    "stage": null,
+    "tfidf": true,
+    "init": "distilbert-base-uncased",
+    "out": "models/tfidf.pkl",
+    "n_snli": 100000,
+    "n_mnli": 100000,
+    "epochs": 1,
+    "lr": 3e-05
+  },
+  "n_train_pairs": 200000,
+  "snli_test": {
+    "accuracy": 0.6402,
+    "macro_f1": 0.6394689463681272
+  },
+  "mnli_matched": {
+    "accuracy": 0.5178,
+    "macro_f1": 0.5183584569393626
+  }
+}
