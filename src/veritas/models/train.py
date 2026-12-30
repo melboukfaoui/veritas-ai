@@ -1,11 +1,11 @@
 """Fine-tune DistilBERT for NLI with PyTorch, in two stages.
 
-  stage 1 (general NLI):  SNLI + MultiNLI subsets, starting from distilbert-base-uncased
-  stage 2 (domain):       SciFact claim-vs-sentence pairs, starting from the stage-1 model
+stage 1 (general NLI):  SNLI + MultiNLI subsets, starting from distilbert-base-uncased
+stage 2 (domain):       SciFact claim-vs-sentence pairs, starting from the stage-1 model
 
-    python -m veritas.models.train --stage 1 --out models/nli-stage1
-    python -m veritas.models.train --stage 2 --init models/nli-stage1 --out models/nli-stage2
-    python -m veritas.models.train --tfidf --out models/tfidf.pkl
+  python -m veritas.models.train --stage 1 --out models/nli-stage1
+  python -m veritas.models.train --stage 2 --init models/nli-stage1 --out models/nli-stage2
+  python -m veritas.models.train --tfidf --out models/tfidf.pkl
 """
 
 from __future__ import annotations
@@ -19,8 +19,14 @@ from pathlib import Path
 
 import numpy as np
 
-from ..data import load_claims, load_corpus, load_nli_eval, load_nli_pairs, scifact_sentence_pairs
-from ..data import split_train_val
+from ..data import (
+    load_claims,
+    load_corpus,
+    load_nli_eval,
+    load_nli_pairs,
+    scifact_sentence_pairs,
+    split_train_val,
+)
 from ..evaluation.metrics import accuracy, macro_f1
 from .nli import TfidfNLI, TransformerNLI, best_device
 
@@ -73,8 +79,14 @@ def finetune(
         for i in range(0, len(order), batch):
             idx = order[i : i + batch]
             p, h, y = zip(*(pairs[j] for j in idx), strict=True)
-            enc = tok(list(p), list(h), truncation=True, max_length=max_len, padding=True,
-                      return_tensors="pt").to(device)
+            enc = tok(
+                list(p),
+                list(h),
+                truncation=True,
+                max_length=max_len,
+                padding=True,
+                return_tensors="pt",
+            ).to(device)
             loss = model(**enc, labels=torch.tensor(y, device=device)).loss
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -84,19 +96,29 @@ def finetune(
             losses.append(loss.item())
             step += 1
             if step % 200 == 0 or step == steps:
-                print(f"  step {step}/{steps}  loss {np.mean(losses[-200:]):.4f}  "
-                      f"{time.time() - start:.0f}s", flush=True)
+                print(
+                    f"  step {step}/{steps}  loss {np.mean(losses[-200:]):.4f}  "
+                    f"{time.time() - start:.0f}s",
+                    flush=True,
+                )
     out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(out)
     tok.save_pretrained(out)
-    return {"steps": steps, "train_seconds": round(time.time() - start, 1), "device": device,
-            "final_loss": float(np.mean(losses[-200:]))}
+    return {
+        "steps": steps,
+        "train_seconds": round(time.time() - start, 1),
+        "device": device,
+        "final_loss": float(np.mean(losses[-200:])),
+    }
 
 
 def evaluate_nli(model, pairs) -> dict:
     p, h, y = zip(*pairs, strict=True)
     pred = model.predict_proba(list(p), list(h)).argmax(1)
-    return {"accuracy": accuracy(list(y), pred.tolist()), "macro_f1": macro_f1(list(y), pred.tolist())}
+    return {
+        "accuracy": accuracy(list(y), pred.tolist()),
+        "macro_f1": macro_f1(list(y), pred.tolist()),
+    }
 
 
 def main() -> None:

@@ -17,8 +17,15 @@ from ..data import LABELS
 from ..evaluation.calibration import softmax
 
 FEATURES = [
-    "max_entail", "max_contra", "top2_entail", "top2_contra", "margin",
-    "n_entail_gt_0.5", "n_contra_gt_0.5", "best_doc_rank_inv", "n_sentences_log",
+    "max_entail",
+    "max_contra",
+    "top2_entail",
+    "top2_contra",
+    "margin",
+    "n_entail_gt_0.5",
+    "n_contra_gt_0.5",
+    "best_doc_rank_inv",
+    "n_sentences_log",
 ]
 
 
@@ -31,8 +38,15 @@ def claim_features(probs: np.ndarray, doc_ranks: list[int]) -> np.ndarray:
     best = int(np.argmax(np.maximum(e, c)))
     return np.array(
         [
-            top_e[0], top_c[0], top_e[:2].mean(), top_c[:2].mean(), top_e[0] - top_c[0],
-            (e > 0.5).sum(), (c > 0.5).sum(), 1.0 / (1 + doc_ranks[best]), np.log1p(len(probs)),
+            top_e[0],
+            top_c[0],
+            top_e[:2].mean(),
+            top_c[:2].mean(),
+            top_e[0] - top_c[0],
+            (e > 0.5).sum(),
+            (c > 0.5).sum(),
+            1.0 / (1 + doc_ranks[best]),
+            np.log1p(len(probs)),
         ],
         dtype=np.float32,
     )
