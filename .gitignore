@@ -3,10 +3,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-data/raw/
-data/hf/
-data/cache/
-models/
+/data/raw/
+/data/hf/
+/data/cache/
+/models/
 .env
 .DS_Store
-logs/
+/logs/
